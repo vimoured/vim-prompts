@@ -19,7 +19,8 @@ once and puts its answer in a buffer below, while you keep working.
 - **You decide how it's briefed, per project.** A persona (`/review`, or
   your own) is a saved prompt that frames your question;
   rules apply to every ask. Each project can describe itself once and bring
-  its own personas and rules.
+  its own personas and rules, set in git config rather than in a file the
+  agent finds ([why not AGENTS.md](docs/faq.md#why-not-agentsmd-or-claudemd)).
 
 **Vim or Neovim:** Vim only, 9.1 and newer. It calls Vim-only functions
 (`job_start()`, `term_getstatus()`), so it doesn't work on Neovim.
