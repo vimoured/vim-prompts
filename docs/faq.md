@@ -58,6 +58,27 @@ newest 50 are kept ([the prompt it gets](agent.md#the-prompt-it-gets)).
 
 In a tmux window, or a Vim terminal tab: see [the agent](agent.md#where-it-opens).
 
+## Why not AGENTS.md or CLAUDE.md?
+
+Each agent reads its own files and picks them up based on where they are.
+vim-prompts' rules are named in git config and sent in the prompt:
+
+- **Both agents get the same rules.** Claude Code reads `CLAUDE.md`, and
+  Copilot CLI reads `AGENTS.md` and `copilot-instructions.md`, each from
+  its own places. `:Ai` sends the same rules whichever agent runs.
+- **A repository can't brief your agent.** When you clone a repository
+  that has an `AGENTS.md`, the agent reads it as soon as it opens there.
+  vim-prompts reads only the files your git config names
+  ([configuration](config.md)).
+- **More layers.** Besides yours and one repository's, there are a group
+  of repositories' (`includeIf`) and a worktree's. Your rules for a
+  repository can live outside it, so nothing gets committed to it.
+- **You see what was sent.** `:AiPreview` shows the prompt before it goes,
+  and `.git/vim-prompts/prompts/` keeps it after.
+
+The two work side by side: the agent still reads its own files, as it
+always does. An agent you start outside Vim gets only those.
+
 ## Does it work with both Claude Code and Copilot CLI?
 
 Yes, and one vimrc serves both: see
