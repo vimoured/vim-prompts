@@ -63,9 +63,12 @@ In a tmux window, or a Vim terminal tab: see [the agent](agent.md#where-it-opens
 Each agent reads its own files and picks them up based on where they are.
 vim-prompts' rules are named in git config and sent in the prompt:
 
-- **Both agents get the same rules.** Claude Code reads `CLAUDE.md`, and
-  Copilot CLI reads `AGENTS.md` and `copilot-instructions.md`, each from
-  its own places. `:Ai` sends the same rules whichever agent runs.
+- **Both agents get the same rules.** Each reads its own set of files:
+  Claude Code `CLAUDE.md`, and `AGENTS.md` only where there is no
+  `CLAUDE.md` ([Claude Code's memory](https://code.claude.com/docs/en/memory));
+  Copilot CLI `AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md` and more
+  ([Copilot's instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)).
+  `:Ai` sends the same rules whichever agent runs.
 - **A repository can't brief your agent.** When you clone a repository
   that has an `AGENTS.md`, the agent reads it as soon as it opens there.
   vim-prompts reads only the files your git config names
