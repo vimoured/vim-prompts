@@ -161,6 +161,7 @@ is every plugin it takes besides the core:
 | [vim-draft](https://github.com/vimoured/vim-draft) | Drafts | `:AiDraft`, an ask written in a buffer |
 | [fugitive-extras](https://github.com/vimoured/fugitive-extras) | Your branch and your review | `#changes`, diffed against your default branch, and with it `/review:pr`; `#diff_pairs`, which names `:BranchDiff`'s comparisons; `#comments`, your `:Comment`s |
 | [vim-review](https://github.com/vimoured/vim-review) | The agent's comments | `#agent_comments`: `:AiComments` steps through them, `:AiReply` and `:AiThread` go back and forth on one, `:AiReviews` lists the reviews here, `:AiCommentsClear` clears them |
+| vim-review + [qf-tools](https://github.com/vimoured/qf-tools) | Marking comments done | `dd` in the `:AiComments` list marks a comment done, `u` puts it back |
 | vim-review + vim-draft | Replies in a draft | `:AiReplyDraft` |
 | vim-review + fugitive-extras | The agent's comments as yours | `:AiCommentsLoad`, which puts them in fugitive-extras' Review list, to change and post as your own |
 

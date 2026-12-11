@@ -18,7 +18,7 @@ directory's files (the XDG state directory),
 and the agent is let write there (`--add-dir`); `:AiComments` finds it from
 that directory. The
 agent is told the path and the format, which is
-[vim-review](https://github.com/roumail/vim-review)'s format, the one
+[vim-review](https://github.com/vimoured/vim-review)'s format, the one
 fugitive-extras saves your comments in:
 
 ```
@@ -40,7 +40,7 @@ first, or takes a path. Lines that aren't in the format are left out, and
 counted.
 
 A comment you are done with, `dd` it from the list
-([qf-tools](https://github.com/roumail/qf-tools)' `dd`, `3dd` or visual
+([qf-tools](https://github.com/vimoured/qf-tools)' `dd`, `3dd` or visual
 `d`): it stays done, recorded beside its thread in
 `<git dir>/vim-prompts/comments/<time>/done`, and the next `:AiComments`
 leaves it out. `u` in the list puts it back, not done. `:AiComments!` shows
@@ -53,7 +53,7 @@ they were asked in, so removing a work tree removes its reviews.
 
 | Command | What it does |
 | --- | --- |
-| `:AiReviews` | The reviews here, newest first: when, how many comments, done and threads, and the files they are on. `<CR>` opens one as `:AiComments`, `dd` clears it as `:AiCommentsClear` does. A [vim-lists](https://github.com/roumail/vim-lists) list: its heading shows its keys, `dd`, `/` (on name and files), `r` and `q` are as in every list. |
+| `:AiReviews` | The reviews here, newest first: when, how many comments, done and threads, and the files they are on. `<CR>` opens one as `:AiComments`, `dd` clears it as `:AiCommentsClear` does. A [vim-lists](https://github.com/vimoured/vim-lists) list: its heading shows its keys, `dd`, `/` (on name and files), `r` and `q` are as in every list. |
 | `:AiCommentsClear [name\|file]` | Delete a review with its threads and what is done in it, once you confirm. Without an argument, the one in the agent's list; `<Tab>` completes the reviews' names. A list showing it is emptied. |
 
 Your own comments stay where they are: fugitive-extras' `Review` list is a

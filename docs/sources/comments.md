@@ -1,6 +1,6 @@
 # #comments
 
-Your review comments, from [fugitive-extras](https://github.com/roumail/fugitive-extras).
+Your review comments, from [fugitive-extras](https://github.com/vimoured/fugitive-extras).
 Leave one on a line or a selection with `:Comment`; they collect in a
 quickfix list called Review (`:Comments` opens it), and `:CommentsSave` /
 `:CommentsLoad` keep them, per branch.
