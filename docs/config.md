@@ -45,6 +45,7 @@ description, for the agent to know where it is.
   the working directory), and `~` and `$VARS` are expanded.
 - **An empty value** (`git config --add vim-prompts.rules ""`) drops every
   value of that key before it, as it does for git's `credential.helper`.
+  Not for `repository`, which may be set only once: `""` alone means none.
 - **A missing file or directory, an unknown key, or `repository` set more
   than once** where you ask refuses every ask, saying which setting and
   which files: what you name must be there, and one file describes the
@@ -65,7 +66,7 @@ and `git config` take:
 | Scope | File | Applies to | Layer |
 | --- | --- | --- | --- |
 | `system` | git's own, e.g. `/etc/gitconfig` | every user of the machine | rarely used |
-| `global` | `~/.gitconfig`, and every file it includes | everything you work on | yours, and a group's |
+| `global` | `~/.gitconfig` or `~/.config/git/config`, and every file they include | everything you work on | yours, and a group's |
 | `local` | the repository's `.git/config` (`.bare/config` in a bare repository with worktrees) | one repository, in all its worktrees | one repository |
 | `worktree` | `.git/worktrees/<name>/config.worktree` | one worktree | one branch |
 
@@ -73,7 +74,7 @@ and `git config` take:
   part of `~/.gitconfig`, so git calls its values `global`; the file after
   the scope tells them apart (`global ~/.gitconfig` is yours,
   `global ~/work/.gitconfig` the group's). `:AiRule --global` only looks
-  in `~/.gitconfig`, where `git config --global` writes, so inside a group
+  in `~/.gitconfig` (or `~/.config/git/config`), where `git config --global` writes, so inside a group
   it still opens yours; the group's you open by name (`:AiRule git.md`).
 - **`local` is not committed.** `.git/config` belongs to your clone, not to
   the repository, so what you set there is yours alone. A file it names can
@@ -372,8 +373,9 @@ context: [here, +testing]
 ---
 ```
 
-A persona's rule that isn't found anywhere is left out; one you ask for with
-`+name` that isn't found refuses the ask.
+A rule that isn't found refuses the ask, whether you typed `+name` or the
+persona takes it, unless the persona marks it `+name?`: then it goes without
+([frontmatter](personas.md#frontmatter)).
 
 Rules for the task go with the other rules, last, as the most specific of
 them, so the persona's own instructions and your query, which come after
