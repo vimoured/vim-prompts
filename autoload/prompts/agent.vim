@@ -7,7 +7,7 @@
 let s:agents = {
       \ 'claude': {'cmd': ['claude'], 'prompt': [], 'oneoff': ['-p'], 'dir': '--add-dir',
       \   'vim_terminal': ['--settings', '{"tui":"default"}'],
-      \   'modes': {'ask': ['--permission-mode', 'default'],
+      \   'modes': {'ask': ['--permission-mode', 'manual'],
       \     'plan': ['--permission-mode', 'plan'],
       \     'agent': ['--permission-mode', 'acceptEdits'],
       \     'auto': ['--permission-mode', 'auto']}},
