@@ -121,8 +121,11 @@ completes `/review` and `/review:`, and `/review:<Tab>` its variants.
 
 A persona says how to ask and with what; a skill says how the agent does
 something (your way of rebasing, say). Skills belong to the agents, not to
-vim-prompts: put one in `~/.claude/skills/<name>/SKILL.md`, which Claude Code
-and Copilot CLI both read, and the agent uses it when a request calls for it.
+vim-prompts: each agent reads its own directory, `~/.claude/skills/<name>/SKILL.md`
+for Claude Code and `~/.copilot/skills/<name>/SKILL.md` for Copilot CLI
+([Copilot's skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)),
+so put it in both, or link one to the other. The agent uses it when a
+request calls for it.
 A persona that should always use one says so in its text: "Follow the
 `rebase` skill."
 
@@ -137,7 +140,7 @@ an error, so a typo doesn't pass silently.
 | `context` | The [sources](sources/) the persona always takes, as `name` or `"name:arg"` (`["repo:tpope/vim-dispatch"]`). `[a, b]` is the first of them that has something (`[[diff_pairs, changes]]`). `+name` is a rule for the task (`[here, +testing]`), and `+name?` one it goes without where there is none. The user adds more, and one added whose argument says which of it (`#changes:staged`) takes the place of the persona's of that name. | `[]` |
 | `input` | `required`: refused with nothing to work on, even without a `context` of its own ([refused](#frontmatter)). | `optional` |
 | `agent` | `claude` or `copilot`: the agent to prefer, when installed ([which agent runs](agent.md#which-agent-runs)). | the user's |
-| `mode` | `ask`, `plan`, `agent` or `auto`: the [mode](agent.md#modes) the agent starts in. `--<mode>-mode` in the ask wins. | `g:prompts_mode`, or `g:prompts_oneoff_mode` (`auto`) for a one-off |
+| `mode` | `ask`, `plan`, `agent` or `auto`: the [mode](agent.md#modes) the agent starts in. `=<mode>` in the ask wins. | `g:prompts_mode`, or `g:prompts_oneoff_mode` (`auto`) for a one-off |
 | `args` | Extra CLI arguments: a list, or a map from agent to list (`{claude: [...], copilot: [...]}`); an agent not in the map gets none. | `[]` |
 
 An ask is refused, saying why, when:
