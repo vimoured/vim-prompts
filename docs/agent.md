@@ -119,7 +119,9 @@ prompt after Vim exits.
 
 The built-in agents start as `claude [args] <prompt> [--add-dir dir...]` and
 `copilot [args] -i <prompt> [--add-dir dir...]`; a one-off (`:Ai!`) puts
-`-p` where `-i` goes, for both. Add one, or change these,
+`-p` where `-i` goes, for both. In a Vim terminal, rather than tmux, Claude
+also gets `--settings '{"tui":"default"}'`, as its fullscreen renderer
+stays blank there. Add one, or change these,
 with `g:prompts_agent_table`:
 
 ```vim
@@ -131,5 +133,6 @@ unless you say, for a one-off), `dir` before each
 directory it may read outside the repository, and `modes` (optional) maps
 `ask`, `plan`, `agent` and `auto` to the arguments that start it in that
 [mode](#modes); a mode it doesn't have starts it as is. `oneoff_modes`
-(optional) does the same for a one-off, over `modes`. Then add `mycli` to
+(optional) does the same for a one-off, over `modes`. `vim_terminal`
+(optional) is arguments for a session in a Vim terminal only. Then add `mycli` to
 `g:prompts_agents`.
