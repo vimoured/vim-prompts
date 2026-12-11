@@ -29,7 +29,7 @@ A bare `@` picks files in the project, and `@~/` or any `@dir/` picks there.
 That needs a picker: a function called with the directory and a callback,
 which it calls with the absolute paths picked, at once or later (fzf runs in
 a terminal and calls back when you're done).
-[fzf-utils](https://github.com/roumail/fzf-utils) has one:
+[fzf-utils](https://github.com/vimoured/fzf-utils) has one:
 
 ```vim
 let g:prompts_file_picker = 'fzf_utils#pick_files'

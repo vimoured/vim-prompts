@@ -107,7 +107,7 @@ It works as a git commit message:
 
 Closing the draft never quits Vim, even when it is the last window (after
 `:only`), so the prompt is still sent. The draft is
-[vim-draft](https://github.com/roumail/vim-draft)'s.
+[vim-draft](https://github.com/vimoured/vim-draft)'s.
 
 The range, the selection and the cursor line are taken when the draft
 opens, so you can move around before sending it. When the ask can't be sent
@@ -149,7 +149,8 @@ is shown.
 `:AiComments[!] [name|file]` opens the agent's comments on lines, written for an ask
 with [`#agent_comments`](sources/agent_comments.md), as a new quickfix list:
 the newest file without an argument, `<Tab>` for the others. Those you `dd`
-from the list are done and left out next time; `!` shows them too.
+from the list (with [qf-tools](https://github.com/vimoured/qf-tools)) are
+done and left out next time; `!` shows them too.
 `:AiReviews` shows the reviews kept here, `:AiCommentsClear` deletes
 one with its threads ([keeping them](sources/agent_comments.md#keeping-them)). Step through
 them with `:cnext`; `:colder` goes back to the list before (your `Review`
@@ -271,7 +272,8 @@ task rules, sent when asked for
   +testing       ~/work/handbook/task-rules/testing.md  global ~/work/.gitconfig  hidden by .vim-prompts/task-rules/testing.md
 ```
 
-Both are [vim-lists](https://github.com/roumail/vim-lists) lists: `<CR>`
+`:AiPersonas`, `:AiSources` and `:AiRules` are
+[vim-lists](https://github.com/vimoured/vim-lists) lists: `<CR>`
 opens the file under the cursor in the window you came from, `/` filters on
 the name and the file, `r` reads the settings again, and `q` closes.
 

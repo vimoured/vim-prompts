@@ -1,6 +1,8 @@
 # #changes
 
 The files a change touches, worked out from git: nothing to open first.
+It needs [fugitive-extras](https://github.com/vimoured/fugitive-extras),
+which knows your default branch.
 
 | | The change |
 | --- | --- |
