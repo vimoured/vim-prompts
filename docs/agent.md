@@ -45,7 +45,7 @@ The agent starts in one of four modes:
 
 | Mode | The agent | Claude | Copilot |
 | --- | --- | --- | --- |
-| `ask` | asks you before each edit or command | `--permission-mode default` | (its config) |
+| `ask` | asks you before each edit or command | `--permission-mode manual` | (its config) |
 | `plan` | looks around and plans, but doesn't edit | `--permission-mode plan` | `--plan` |
 | `agent` | edits without asking (commands still ask) | `--permission-mode acceptEdits` | `--allow-tool=write` |
 | `auto` | runs what a model judges safe, asks otherwise | `--permission-mode auto` | (its config; a one-off: `g:prompts_copilot_approval`) |
