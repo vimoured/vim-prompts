@@ -502,6 +502,12 @@ endfunction
 function! prompts#complete(lead, cmdline, pos) abort
   if a:cmdline[: a:pos - 1] =~# '\s--\s'
     return []
+  elseif empty(a:lead)
+    " Every word an ask can take, as the insert-mode picker gives for a word
+    " that completes to nothing: /personas only as the first word
+    let l:tokens = prompts#tokens()
+    return a:cmdline[: a:pos - 1] =~# '^\S*\s\+$' ? l:tokens
+          \ : filter(l:tokens, 'v:val !~# "^/"')
   elseif a:lead =~# '^#\h\w*:'
     let [l:name, l:arg] = matchlist(a:lead, '^#\(\h\w*\):\(.*\)')[1:2]
     return prompts#source#exists(l:name) && exists('*prompts#sources#' . l:name . '#complete')
