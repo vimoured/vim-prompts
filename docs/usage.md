@@ -54,7 +54,9 @@ means a one-off on every command that asks.
 ## Typing the query
 
 `<Tab>` completes `/personas` (first word), `#sources`, `+rules`, `@files`,
-`=modes`, `--bare` and `--force`.
+`=modes`, `--bare` and `--force`. `<Tab>` on an empty word lists them all
+but `@files`, with each source's arguments (`/personas` only as the first
+word), for when you don't remember the names.
 
 Before `--`, an unknown `#word` or `=mode` or a missing `@file` is an error, so a typo
 isn't sent as text. After `--`, everything is your query as typed, so
